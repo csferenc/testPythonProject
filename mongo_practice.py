@@ -1,8 +1,6 @@
 import numpy as np
 import pandas as pd
-from pymongo import MongoClient
-import certifi
-import os
+import mongoDbConnection
 
 # ==========================================
 # 1. GENERATE DATA (NumPy & Pandas)
@@ -33,10 +31,7 @@ print(f"Data saved to {file_path}")
 # ==========================================
 # 3. MONGODB SETUP
 # ==========================================
-# Connect to MongoDB (Default localhost port)
-# If using MongoDB Atlas, paste your connection string here instead
-client = MongoClient('mongodb+srv://cseresnyesferenc_db_user:5PunLwEEsXyGHKhK@cluster0.3x5d97c.mongodb.net/?appName=Cluster0'
-, tlsCAFile=certifi.where())
+client = mongoDbConnection.create_connection()
 # Create (or connect to) a database called 'practice_db'
 db = client['practice_db']
 
